@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Ingresar con Google - Auth.Api</title>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body style="font-family: sans-serif; max-width: 600px; margin: 40px auto;">
+    <h2>Iniciar sesión con Google</h2>
+    <div id="g_id_onload"
+         data-client_id="826001691475-660o868qn2ucrqlp6uc6clcgh5gjlhge.apps.googleusercontent.com"
+         data-callback="handleCredentialResponse">
+    </div>
+    <div class="g_id_signin" data-type="standard" data-text="signin_with"></div>
+    <pre id="resultado" style="background:#f4f4f4; padding:12px; margin-top:20px; word-break:break-all; white-space:pre-wrap;"></pre>
+
+    <script>
+        async function handleCredentialResponse(response) {
+            const res = await fetch('/api/Auth/google', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ idToken: response.credential })
+            });
+            const data = await res.json();
+            document.getElementById('resultado').textContent = JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>
+</html>

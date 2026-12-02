@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="LoginSwaggerApi/Auth.Api.csproj" />
+  <Project Path="Notificaciones.Api/Notificaciones.Api.csproj" Id="e297e7d5-c64a-4606-aea8-565f3cf1531f" />
+  <Project Path="Usuarios.Api/Usuarios.Api.csproj" Id="20ecb337-9bbe-4e06-b5a2-536eb10e2060" />
+</Solution>

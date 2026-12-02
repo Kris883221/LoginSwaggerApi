@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Restablecer contraseña</title>
+</head>
+<body style="font-family: sans-serif; max-width: 450px; margin: 40px auto;">
+    <h2>Restablecer contraseña</h2>
+    <input id="nuevaPassword" type="password" placeholder="Nueva contraseña" style="width:100%; padding:8px; margin-bottom:10px;" />
+    <button onclick="enviar()" style="padding:10px 16px;">Cambiar contraseña</button>
+    <p id="msg"></p>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        async function enviar() {
+            const res = await fetch('/api/Auth/restablecer-password', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: params.get('email'),
+                    token: params.get('token'),
+                    nuevaPassword: document.getElementById('nuevaPassword').value
+                })
+            });
+            const data = await res.json();
+            document.getElementById('msg').textContent = data.mensaje;
+        }
+    </script>
+</body>
+</html>
